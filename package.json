@@ -1,0 +1,47 @@
+{
+  "name": "@iamavy/nestjs-database-utils",
+  "version": "1.0.0",
+  "description": "Model actions, pagination and entities for NestJS, with TypeORM or Prisma",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./typeorm": { "types": "./dist/typeorm/index.d.ts", "default": "./dist/typeorm/index.js" },
+    "./prisma": { "types": "./dist/prisma/index.d.ts", "default": "./dist/prisma/index.js" },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "typeorm": ["./dist/typeorm/index.d.ts"],
+      "prisma": ["./dist/prisma/index.d.ts"]
+    }
+  },
+  "files": ["dist", "src"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^10.0.0 || ^11.0.0",
+    "@nestjs/swagger": ">=7.0.0",
+    "class-validator": ">=0.14.0",
+    "typeorm": "^0.3.0 || ^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typeorm": { "optional": true }
+  },
+  "devDependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "@types/node": "^26.6.0",
+    "class-validator": "^0.14.0",
+    "reflect-metadata": "^0.2.0",
+    "rxjs": "^7.8.0",
+    "typeorm": "^1.0.0",
+    "typescript": "^6.0.3"
+  }
+}
